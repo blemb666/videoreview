@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["4000:4000"]
+    volumes:
+      - uploads:/app/uploads
+      - db_data:/app/data
+      - thumbs:/app/thumbnails
+    environment: [JWT_SECRET=vr_secret_2026, PORT=4000, NODE_ENV=production]
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports: ["80:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  db_data:
+  thumbs:
